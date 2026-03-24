@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Notes App API",
+    "_postman_id": "notes-app-collection",
+    "description": "Koleksi endpoint API untuk Notes App (Express.js + MySQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:3000", "type": "string" },
+    { "key": "NOTE_ID",  "value": "1",                    "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Root — Info API",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/",
+        "description": "Tampilkan daftar endpoint tersedia"
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/health",
+        "description": "Periksa status server"
+      }
+    },
+    {
+      "name": "GET — Semua Catatan",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/notes",
+        "description": "Ambil semua catatan, diurutkan terbaru di atas"
+      }
+    },
+    {
+      "name": "GET — Catatan by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/notes/{{NOTE_ID}}",
+        "description": "Ambil satu catatan berdasarkan ID"
+      }
+    },
+    {
+      "name": "POST — Tambah Catatan",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/notes",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Catatan Percobaan\",\n  \"isi\": \"Ini adalah isi catatan yang dibuat melalui Postman. Lorem ipsum dolor sit amet.\"\n}"
+        },
+        "description": "Tambah catatan baru. Body: judul (wajib), isi (wajib)"
+      }
+    },
+    {
+      "name": "PUT — Edit Catatan",
+      "request": {
+        "method": "PUT",
+        "url": "{{BASE_URL}}/api/notes/{{NOTE_ID}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Catatan Diperbarui\",\n  \"isi\": \"Isi catatan telah diubah melalui endpoint PUT.\"\n}"
+        },
+        "description": "Perbarui catatan berdasarkan ID"
+      }
+    },
+    {
+      "name": "DELETE — Hapus Catatan",
+      "request": {
+        "method": "DELETE",
+        "url": "{{BASE_URL}}/api/notes/{{NOTE_ID}}",
+        "description": "Hapus catatan berdasarkan ID"
+      }
+    },
+    {
+      "name": "POST — Validasi Error (judul kosong)",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/notes",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"\",\n  \"isi\": \"Isi ada tapi judul kosong\"\n}"
+        },
+        "description": "Uji validasi: harus mengembalikan HTTP 400"
+      }
+    },
+    {
+      "name": "GET — ID Tidak Ada",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/notes/99999",
+        "description": "Uji 404: catatan dengan ID 99999 tidak ada"
+      }
+    }
+  ]
+}

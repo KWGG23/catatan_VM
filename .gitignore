@@ -1,0 +1,32 @@
+# ============================================
+#  NOTES APP — .gitignore
+# ============================================
+
+# ── Dependencies ──
+node_modules/
+package-lock.json
+
+# ── Environment Variables (JANGAN pernah di-commit!) ──
+.env
+.env.local
+.env.production
+
+# ── Logs ──
+*.log
+npm-debug.log*
+logs/
+
+# ── OS Files ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Build / Cache ──
+dist/
+.cache/

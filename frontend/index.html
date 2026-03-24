@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── NOISE OVERLAY ── -->
+  <div class="noise"></div>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Catatan<em>Vincent</em></span>
+      </div>
+      <button class="btn-new" id="btnNew" title="Catatan Baru">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 2V14M2 8H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Baru
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input class="search-input" id="searchInput" type="search" placeholder="Cari catatan…" />
+    </div>
+
+    <div class="notes-meta" id="notesMeta">
+      <span id="notesCount">0 catatan</span>
+    </div>
+
+    <ul class="notes-list" id="notesList">
+      <!-- dynamically populated -->
+    </ul>
+
+    <div class="sidebar-footer">
+      <div class="db-badge" id="dbBadge">
+        <span class="db-dot"></span>
+        <span id="dbLabel">Menghubungkan…</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main" id="main">
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">✦</div>
+      <h2>Tidak ada catatan dipilih</h2>
+      <p>Pilih catatan dari sidebar atau buat catatan baru.</p>
+      <button class="btn-create" id="btnCreate">Buat Catatan Pertama</button>
+    </div>
+
+    <!-- Note Viewer/Editor -->
+    <div class="note-editor" id="noteEditor" style="display:none">
+      <div class="editor-toolbar">
+        <div class="toolbar-left">
+          <span class="note-badge" id="noteBadge">Catatan</span>
+          <span class="note-date" id="noteDate"></span>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn-icon btn-edit" id="btnEdit" title="Edit">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M11.5 2.5L13.5 4.5L5 13H3V11L11.5 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="btn-icon btn-delete" id="btnDelete" title="Hapus">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 4H13M6 4V2H10V4M5 4V13H11V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- View Mode -->
+      <div class="view-mode" id="viewMode">
+        <h1 class="note-title-view" id="noteTitleView"></h1>
+        <div class="note-body-view" id="noteBodyView"></div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div class="edit-mode" id="editMode" style="display:none">
+        <input class="input-title" id="inputTitle" type="text" placeholder="Judul catatan…" maxlength="255" />
+        <textarea class="input-body" id="inputBody" placeholder="Tulis catatan Anda di sini…"></textarea>
+        <div class="edit-actions">
+          <button class="btn-cancel" id="btnCancel">Batal</button>
+          <button class="btn-save" id="btnSave">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M2 8L6 12L14 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── TOAST NOTIFICATION ── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ── CONFIRM DIALOG ── -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon">🗑️</div>
+      <h3 class="modal-title">Hapus Catatan?</h3>
+      <p class="modal-body" id="modalBody">Catatan ini akan dihapus permanen.</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modalCancel">Batal</button>
+        <button class="btn-danger" id="modalConfirm">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
